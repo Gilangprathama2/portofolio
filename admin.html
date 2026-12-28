@@ -9,10 +9,10 @@ input:not([type=checkbox]),textarea{width:100%}button{cursor:pointer}.pri{backgr
 .stats b{display:block;font-size:28px}dialog{width:min(720px,95vw);max-height:92vh;background:#0e1726;color:inherit;border:1px solid var(--l);border-radius:12px}dialog::backdrop{background:#000b}
 label{display:block;margin-bottom:10px}img{max-width:100%}#toast{position:fixed;bottom:12px;left:12px;background:#1767db;padding:10px 16px;border-radius:8px;z-index:9}#toast:empty{display:none}
 @media(max-width:700px){#app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--l)}}
-</style></head><body>
+</style><link rel="stylesheet" href="admin-ui.css"></head><body>
 <form id="login"><h1>Login Admin</h1><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="pri">Masuk</button><p id="msg" role="status"></p></form>
 <div id="app" hidden><aside><a href="#overview"><button>Overview</button></a><a href="#projects"><button>Projects</button></a><a href="/"><button>Lihat website</button></a><button id="out">Logout</button></aside>
 <main><section id="overview"><h2>Overview</h2><div class="stats" id="stats"></div><h3>Aktivitas terbaru</h3><div id="recent"></div></section>
 <section id="projects"><div class="row"><h2>Projects</h2><button class="pri" id="add">Tambah proyek</button></div><div class="row"><input id="q" type="search" placeholder="Cari judul" style="max-width:260px"><select id="fs"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Published</option></select><select id="fc"></select></div><br><div id="list">Memuat...</div></section></main></div>
 <dialog id="ed"><form id="f"></form></dialog><dialog id="pv"></dialog><div id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="admin.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="admin.js"></script><script src="content-admin.js"></script></body></html>

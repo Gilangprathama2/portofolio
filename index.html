@@ -1,142 +1,149 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gilang Abie Prathama | Full-Stack Web Developer, Semarang</title>
-<meta name="description" content="Portofolio Gilang Abie Prathama: Full-Stack Web, Cloud Deployment, dan Integrasi Sistem RFID/IoT.">
-<meta property="og:type" content="website"><meta property="og:title" content="Gilang Abie Prathama | Dossier Portofolio">
-<meta property="og:description" content="Full-Stack Web Developer, Cloud Deployment, dan Integrasi RFID/IoT di Semarang.">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilang Abie Prathama | Web Developer</title>
+<meta name="description" content="Portfolio Gilang Abie Prathama, mahasiswa Teknik Informatika di Semarang: web development, database, dan aplikasi berbasis cloud.">
+<meta property="og:title" content="Gilang Abie Prathama | Web Developer">
+<meta property="og:description" content="Building Digital Solutions That Solve Real Problems.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F4F1EA;--ink:#141413;--line:rgba(20,20,19,.14);--ac:#D94E28;--mut:#55524c}
-:root[data-theme=dark]{--bg:#111110;--ink:#F1EEE7;--line:rgba(241,238,231,.16);--ac:#E8623D;--mut:#b5b0a5;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Geist",system-ui,sans-serif,system-ui,sans-serif;transition:background .3s,color .3s;overflow-wrap:break-word}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-a{color:inherit}em{font-family:"Geist",system-ui,sans-serif;font-weight:400;color:var(--ac)}
-.m,button,.btn,.tag,nav a{font-family:"Geist",system-ui,sans-serif;font-size:12px;letter-spacing:.02em}
-.wrap{max-width:1280px;margin:auto;border-inline:1px solid var(--line)}.pad{padding:clamp(20px,4vw,56px)}
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:9px 20px}.status{margin-right:auto}nav{display:flex;gap:16px}nav a{text-decoration:none;padding:8px 0}nav a:hover{color:var(--ac)}
-button,.btn{background:none;color:var(--ink);border:1px solid var(--ink);padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
-button:hover,.btn:hover{background:var(--ink);color:var(--bg)}.solid{background:var(--ac);border-color:var(--ac);color:#fff}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.off{font:12px "Geist",system-ui,sans-serif;color:var(--mut);border:1px dashed var(--line);padding:11px 16px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero{display:grid;grid-template-columns:2.2fr 1fr;border-bottom:1px solid var(--line)}.hero aside{border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;color:var(--mut)}
-h1{font-size:clamp(44px,8.6vw,116px);line-height:.94;letter-spacing:-.045em;font-weight:800}
-h2{font-size:clamp(32px,5vw,60px);line-height:1;letter-spacing:-.03em}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:8px;animation:pulse 2s infinite}
-.marq{overflow:hidden;border-bottom:1px solid var(--line);white-space:nowrap;padding:11px 0}.marq div{display:inline-block;animation:run 36s linear infinite}.marq:hover div{animation-play-state:paused}
-section{border-bottom:1px solid var(--line)}.head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line)}
-.head button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.proj{display:grid;grid-template-columns:90px 1.3fr 1fr;gap:24px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s;animation:up .45s}
-.proj:hover{background:color-mix(in srgb,var(--ac) 7%,transparent)}.proj[hidden]{display:none}.no{font-size:54px;line-height:1}
-h3{font-size:clamp(22px,2.6vw,32px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}p,li{color:var(--mut)}
-.tag{display:inline-block;border:1px solid var(--line);padding:3px 9px;margin:10px 6px 0 0}
-.bp{position:relative;min-height:190px;border:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/20px 20px;overflow:hidden}
-.bp img{width:100%;height:100%;object-fit:cover;position:absolute}
-.bp i{position:absolute;border:1.5px solid var(--ac);transition:.4s}.bp i:nth-child(1){inset:18% 46% 52% 8%}.bp i:nth-child(2){inset:18% 8% 18% 60%}.bp i:nth-child(3){inset:58% 46% 18% 8%;border-style:dashed}
-.proj:hover .bp i{transform:translate(4px,-4px)}.bp[data-v="1"] i:nth-child(2){border-radius:50%;inset:25% 12% 25% 58%}.bp[data-v="2"] i:nth-child(1){inset:12% 8% 68% 8%}.bp[data-v="3"] i{border-radius:14px}
-.cols{display:grid;grid-template-columns:repeat(3,1fr)}.cols>*+*{border-left:1px solid var(--line)}
-.tl{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid var(--line)}
-dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(560px,100%);max-width:100%;border:0;border-left:1px solid var(--ink);background:var(--bg);color:var(--ink);overflow:auto}
-dialog[open]{animation:slide .35s ease}dialog::backdrop{background:#0008}dialog h4{font:600 12px "Geist",system-ui,sans-serif;color:var(--ac);margin:28px 0 8px;border-top:1px solid var(--line);padding-top:14px}ul{padding-left:18px}
-footer h2{font-size:clamp(46px,10vw,130px)}
-.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
-@keyframes run{to{transform:translateX(-50%)}}@keyframes slide{from{transform:translateX(100%)}}@keyframes up{from{opacity:0;translate:0 12px}}@keyframes pulse{50%{opacity:.3}}
-@media(max-width:820px){.hero,.cols,.tl{grid-template-columns:1fr}.hero aside{border-left:0;border-top:1px solid var(--line)}.cols>*+*{border-left:0;border-top:1px solid var(--line)}.proj{grid-template-columns:1fr;gap:12px}nav{order:3;width:100%;justify-content:space-between}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-
-:root,:root[data-theme=light]{--bg:#F8FAFC;--ink:#0F172A;--mut:#475569;--line:#E2E8F0;--ac:#2563EB;--card:#fff;--dot:#94a3b866;--shadow:0 1px 2px #0f172a0d,0 12px 28px #0f172a0d}
-:root[data-theme=dark]{--bg:#09090B;--ink:#F4F4F5;--mut:#A1A1AA;--line:#ffffff14;--ac:#60A5FA;--card:#ffffff08;--shadow:inset 0 1px #ffffff12,0 20px 40px #0003;color-scheme:dark}
-html{background:var(--bg)}body{background:transparent;overflow-x:clip;isolation:auto}
-body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:1}
-body:before{background:radial-gradient(var(--dot) 1px,transparent 1px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%)}
-body:after{background:radial-gradient(70% 45% at 50% 0,#3b82f61f,transparent)}
-:root[data-theme=dark] body:before{background:linear-gradient(#ffffff09 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/48px 48px}
-:root[data-theme=dark] body:after{background:radial-gradient(55% 55% at 25% 10%,#2563eb2e,transparent 70%),radial-gradient(45% 45% at 85% 25%,#0ea5e91f,transparent 70%),radial-gradient(70% 50% at 60% 105%,#2563eb26,transparent 70%)}
-h1,h2{font-weight:700;letter-spacing:-.03em;text-wrap:balance}h3{font-weight:600}em{font-style:normal;font-weight:inherit}h1{font-size:clamp(40px,6.6vw,88px);line-height:1.04}footer h2{font-size:clamp(40px,7.5vw,96px)}
-#clock,.no,.tag,.tl>.m{font-family:"Geist Mono",monospace}.no em{font-family:inherit}
-.wrap{border:0}header{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:0}
-section,.hero,.marq,header{position:relative;border-bottom:0}
-section:after,.hero:after,.marq:after,header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 18%,transparent),transparent);pointer-events:none}
-.head{border:0}.cols>*+*,.hero aside,.tl{border:0}
-.hero aside,.proj,.cols article,.tl{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.hero aside{margin:clamp(12px,2vw,24px)}.proj,.tl{margin:0 clamp(12px,3vw,40px) 16px}.cols{gap:16px;padding:0 clamp(12px,3vw,40px) 40px}.cols>*+*{border:1px solid var(--line)}#jalan{padding-bottom:24px}
-.spot{position:relative}.spot:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px at var(--x,50%) var(--y,50%),#3b82f624,transparent 70%)}
-.spot:hover{border-color:#60a5fa80;background-color:var(--card)}.spot:hover:before{opacity:1}
-button,.btn,.off{border-radius:8px;font-weight:500;font-size:13px}button,.btn{border-color:var(--line);background:var(--card)}button:hover,.btn:hover{background:var(--card);color:var(--ac);border-color:var(--ac)}
-.solid,.head button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.solid:hover,.head button[aria-pressed=true]:hover{background:var(--ink);color:var(--bg);opacity:.88}
-.tag{border-radius:8px}.dot{background:var(--ac)}
-.bp{border-radius:12px;background-color:#0f172a;background-image:linear-gradient(#94a3b824 1px,transparent 1px),linear-gradient(90deg,#94a3b824 1px,transparent 1px)}.bp i{border-color:#3B82F6;background:#3b82f614}
-dialog{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line);border-radius:12px 0 0 12px}
-@media(max-width:820px){.cols>*+*{border:1px solid var(--line)}}
+:root{--bg:#0a1220;--panel:#121b2b;--line:#243149;--tx:#f5f8ff;--mut:#a3adbf;--blue:#3b8bff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}.w{max-width:1080px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:9;background:#0a1220d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;min-height:66px}nav b{margin-right:auto}
+#menu{display:flex;gap:20px;font-size:14px;color:var(--mut)}#menu a:hover{color:var(--tx)}
+button,.btn{font-family:inherit;font-size:14px;font-weight:700;line-height:1.6;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 18px;cursor:pointer;display:inline-block;transition:.2s}
+button:hover,.btn:hover{border-color:var(--blue);transform:translateY(-2px)}.pri{background:#1767db;border-color:#1767db}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;border-color:var(--line)}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#burger{display:none}.row{display:flex;flex-wrap:wrap;gap:10px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.1;letter-spacing:-.03em;margin:14px 0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;letter-spacing:-.02em;margin-bottom:28px}h3{font-size:19px;line-height:1.35;margin-bottom:6px}
+p,li,small{color:var(--mut)}section{padding:72px 0;border-top:1px solid var(--line)}
+.photo{position:relative;max-width:340px;width:100%;margin:auto}
+.photo>div{aspect-ratio:4/5;border-radius:160px 160px 14px 14px;background:linear-gradient(160deg,#1d3358,var(--panel));box-shadow:0 0 80px #3b8bff30;overflow:hidden;display:grid;place-items:center;font-size:64px;font-weight:800}
+.photo img{width:100%;height:100%;object-fit:cover}
+pre{position:absolute;left:-28px;bottom:-22px;background:#121b2be6;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:12px;color:#9cc4ff;backdrop-filter:blur(8px)}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tags span{border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px}
+.proj{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;margin-bottom:20px}.proj.main{border-color:#3b8bff80;box-shadow:0 0 50px #3b8bff1f}
+.cover{min-height:220px;border-radius:10px;background:radial-gradient(circle at 70% 20%,#2459a8,#0d182b 70%);display:grid;place-items:center;font-size:30px;font-weight:800;line-height:1.3;text-align:center;padding:20px}
+.tl{border-left:2px solid var(--line);padding-left:24px}.tl article{position:relative;margin-bottom:32px}.tl article:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+ul{padding-left:20px}
+form{display:grid;gap:10px}input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--tx);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dialog{margin:auto;width:min(760px,94vw);max-height:90vh;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:26px}dialog::backdrop{background:#030712cc}dialog h4{margin:20px 0 6px}
+.shot{border:1px dashed var(--line);border-radius:10px;padding:34px;text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1767db;border-radius:8px;padding:10px 18px;width:max-content;max-width:92vw;z-index:20}#toast:empty{display:none}
+footer{border-top:1px solid var(--line);padding:40px 0}
+@media(max-width:860px){.hero,.proj,.two{grid-template-columns:1fr}#burger{display:block}#menu{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line)}#menu.open{display:flex}pre{left:0}.hero{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<header><div class="wrap"><span class="m status"><span class="dot"></span>Semarang, ID · <time id="clock">--:--:--</time> WIB</span><nav aria-label="Utama"><a href="#proyek">Proyek</a><a href="#kerja">Pendekatan</a><a href="#jalan">Perjalanan</a><a href="#kontak">Kontak</a></nav><button id="theme" aria-label="Ganti tema">Gelap / Terang</button></div></header>
-<main class="wrap">
-<div class="hero"><div class="pad"><p class="m">Gilang Abie Prathama · Portfolio dossier</p><h1>Sistem yang <em>nyata</em>, dari database sampai <em>lapangan.</em></h1></div>
-<aside class="pad"><p>Full-Stack Web Developer yang mengerjakan cloud deployment dan integrasi sistem RFID/IoT.</p><p class="m"><span class="dot"></span><span id="avail"></span></p><div class="row" style="margin:0"><a class="btn solid" href="#proyek">Lihat proyek ↓</a><a class="btn" href="#kontak">Hubungi saya</a></div></aside></div>
-<div class="marq m" aria-label="Keahlian"><div id="marq"></div></div>
-<section id="proyek"><div class="pad head"><h2><em>01</em> Proyek terpilih</h2><div class="row" id="filters" style="margin:0" role="group" aria-label="Filter kategori"></div></div><div id="list"></div></section>
-<section id="kerja"><div class="pad head"><h2><em>02</em> Pendekatan &amp; alur kerja</h2></div><div class="cols">
-<article class="pad rv"><p class="m">A / DATA</p><h3>Arsitektur basis data &amp; RBAC</h3><p>Memetakan data dan peran pengguna lebih dulu, agar setiap role hanya mengakses yang menjadi tugasnya.</p></article>
-<article class="pad rv"><p class="m">B / INTEGRASI</p><h3>Perangkat keras &amp; cloud</h3><p>Menghubungkan reader RFID, geolokasi, dan kamera ke aplikasi web, lalu men-deploy di layanan cloud.</p></article>
-<article class="pad rv"><p class="m">C / ALUR AI</p><h3>Pengembangan berbantuan AI</h3><p>Memakai Gemini, Lovable, dan Claude AI secara terstruktur: rumuskan kebutuhan, bangun, periksa, perbaiki.</p></article></div></section>
-<section id="jalan"><div class="pad head"><h2><em>03</em> Perjalanan singkat</h2></div>
-<div class="tl pad rv"><p class="m">2022 – Sekarang</p><div><h3>S1 Teknik Informatika</h3><p>Universitas Semarang (USM)</p></div></div>
-<div class="tl pad rv" style="border:0"><p class="m">2018 – 2021</p><div><h3>Rekayasa Perangkat Lunak</h3><p>Lulusan SMK Negeri 8 Semarang</p></div></div></section>
-</main>
-<footer id="kontak" class="wrap"><div class="pad rv"><p class="m">04 / KONTAK</p><h2>Mari <em>bekerja</em> bersama.</h2><div class="row" id="contact"></div><p class="m" style="margin-top:48px">© <span id="year"></span> Gilang Abie Prathama · Semarang, Jawa Tengah</p></div></footer>
-<dialog id="drawer" aria-labelledby="dt"></dialog>
+<nav><div class="w"><b>Gilang Abie</b><div id="menu"></div><button id="lang" aria-label="Ganti bahasa / Switch language"></button><button id="burger" aria-expanded="false">Menu</button></div></nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
 <script>
-/* ====== EDIT DATA DI SINI ====== */
-const SITE_CONFIG={
- availability:"Terbuka untuk kerja & kolaborasi",
- email:"abieprathama@gmail.com", whatsapp:"6282322318454",
- github:"", linkedin:"", cvUrl:"",
- projects:{ puyo:{image:"",demo:"",repo:""}, nusa:{image:"",demo:"",repo:""}, elearning:{image:"",demo:"",repo:""}, bot:{image:"",demo:"",repo:""} }
-};
+/* ===== EDIT DI SINI ===== */
+const CFG={photo:"foto.jpg",cv:"cv.pdf",linkedin:"",github:"",formEndpoint:"",email:"abieprathama@gmail.com",wa:"6282322318454"};
+/* Teks dwibahasa ditulis [Indonesia, English] */
 const PROJECTS=[
-{id:"puyo",cat:["Full-Stack","Otomasi & IoT"],note:"Tugas Akhir",title:"Supply Chain & Tracking Logistik — Puyo Silky Desserts",short:"Rantai pasok berbasis web dengan FIFO untuk produk bermasa simpan 7 hari.",stack:["Supabase","Vercel","GitHub","Lovable","RFID 13.56 MHz"],
-problem:"Produk hanya bermasa simpan 7 hari, sehingga urutan keluar stok dan pelacakan distribusi menjadi penting. Alurnya juga melibatkan beberapa peran dengan tanggung jawab berbeda.",
-solution:"Aplikasi web dengan Supabase dan deployment di Vercel. Stok diatur dengan FIFO, akses dibagi per role, dan presensi memakai beberapa faktor verifikasi.",
-features:["FIFO untuk produk bermasa simpan 7 hari","5 role: Supervisor, Kabag Produksi, Kabag Warehouse, Driver, Koordinator Outlet","Surat Jalan digital","Presensi RFID (reader RC522, kartu Mifare S50)","Geolokasi anti-GPS drift","Verifikasi selfie langsung"]},
-{id:"nusa",cat:["Full-Stack"],note:"Proyek Kapita Selekta",title:"Nusa POS",short:"Point of Sale berbasis web dengan data real-time dan analitik Machine Learning.",stack:["Lovable","Real-Time Web App","Machine Learning Analytics"],
-problem:"Kebutuhan POS berstandar industri lokal yang menyatukan transaksi, stok, dan analisis data penjualan.",
-solution:"Aplikasi web real-time yang disiapkan untuk migrasi cloud, dengan modul analitik Forecast Nusa v1.2.",
-features:["Kasir","Ringkasan","Produk & Stok","Transaksi","Analitik ML (Forecast Nusa v1.2)"]},
-{id:"elearning",cat:["Cloud"],note:"Proyek Tim",title:"Sistem E-Learning Web Berbasis Cloud",short:"Platform pembelajaran akademik yang mendukung banyak pengguna sekaligus.",stack:["Railway","Supabase","Cloud Architecture"],
-problem:"Pembelajaran akademik membutuhkan akses bersamaan, distribusi materi, pengumpulan tugas, dan database yang terlindungi.",
-solution:"Deployment di Railway dengan Supabase, serta arsitektur private-subnet untuk melindungi database.",
-features:["Konkurensi multi-user","Unggah materi video dan teks","Pengumpulan tugas","Database di private subnet"]},
-{id:"bot",cat:["Otomasi & IoT","Cloud"],note:"Otomasi",title:"Bot Telegram Dispendukcapil",short:"Bot otomasi layanan informasi kependudukan.",stack:["Telegram Bot API","BotFather","Railway"],
-problem:"Informasi layanan kependudukan perlu mudah diakses lewat aplikasi pesan.",
-solution:"Bot dibuat melalui BotFather dan di-deploy penuh di infrastruktur cloud Railway.",
-features:["Layanan informasi otomatis lewat Telegram","Deployment cloud"]}];
-
-const $=s=>document.querySelector(s),C=SITE_CONFIG,tags=a=>a.map(x=>`<span class="tag">${x}</span>`).join("");
-const link=(url,label,off)=>url?`<a class="btn" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`:`<span class="off">${off||label+": Segera tersedia"}</span>`;
-const visual=(p,i)=>{const img=C.projects[p.id].image;return`<div class="bp" data-v="${i}" ${img?"":'aria-hidden="true"'}>${img?`<img src="${img}" alt="Screenshot ${p.title}" loading="lazy">`:"<i></i><i></i><i></i>"}</div>`};
-$("#list").innerHTML=PROJECTS.map((p,i)=>`<article class="proj pad" data-i="${i}"><div class="no"><em>0${i+1}</em></div><div><p class="m">${p.cat.join(" / ")} · ${p.note}</p><h3>${p.title}</h3><p>${p.short}</p>${tags(p.stack)}<div class="row"><button>Buka studi kasus →</button></div></div>${visual(p,i)}</article>`).join("");
-$("#filters").innerHTML=["Semua","Full-Stack","Cloud","Otomasi & IoT"].map((f,i)=>`<button data-f="${f}" aria-pressed="${!i}">${f}</button>`).join("");
-$("#filters").onclick=e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
-document.querySelectorAll(".proj").forEach(el=>el.hidden=f!=="Semua"&&!PROJECTS[el.dataset.i].cat.includes(f))};
-$("#list").onclick=e=>{const el=e.target.closest(".proj");if(!el)return;const i=+el.dataset.i,p=PROJECTS[i],c=C.projects[p.id];
-$("#drawer").innerHTML=`<div class="pad"><button data-close>Tutup ✕</button><p class="m" style="margin-top:24px">0${i+1} · ${p.note}</p><h3 id="dt">${p.title}</h3>${visual(p,i)}<h4>LATAR BELAKANG MASALAH</h4><p>${p.problem}</p><h4>ARSITEKTUR &amp; SOLUSI</h4><p>${p.solution}</p><h4>FITUR KUNCI</h4><ul>${p.features.map(x=>`<li>${x}</li>`).join("")}</ul><h4>TECH STACK</h4>${tags(p.stack)}<div class="row">${link(c.demo,"Live Demo")}${link(c.repo,"GitHub Repo")}</div></div>`;
-$("#drawer").showModal();$("#drawer").scrollTop=0};
-$("#drawer").onclick=e=>{if(e.target===e.currentTarget||e.target.closest("[data-close]"))e.currentTarget.close()};
-const words=["Full-Stack Web","Supabase","Vercel","Railway","RFID 13.56 MHz","FIFO Inventory","Machine Learning Analytics","RBAC","GitHub"].join("  ✳  ")+"  ✳  ";
-$("#marq").innerHTML=`<span style="white-space:pre">${words}</span><span style="white-space:pre" aria-hidden="true">${words}</span>`;
-$("#contact").innerHTML=(C.email?`<button class="solid" id="copy" aria-live="polite">Salin email</button><a class="btn" href="mailto:${C.email}">${C.email}</a>`:"")+(C.whatsapp?link("https://wa.me/"+C.whatsapp,"WhatsApp"):"")+link(C.github,"GitHub")+link(C.linkedin,"LinkedIn")+(C.cvUrl?`<a class="btn" href="${C.cvUrl}" download>Unduh CV ↓</a>`:'<span class="off">Unduh CV: Segera tersedia</span>');
-if($("#copy"))$("#copy").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(C.email);b.textContent="Disalin!"}catch(x){b.textContent="Gagal, salin manual"}setTimeout(()=>b.textContent="Salin email",2000)};
-$("#avail").textContent=C.availability;$("#year").textContent=new Date().getFullYear();
-const tick=()=>$("#clock").textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Jakarta"});tick();setInterval(tick,1000);
-const root=document.documentElement;try{root.dataset.theme=localStorage.getItem("theme2")||"dark"}catch(e){}
-$("#theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme2",root.dataset.theme)}catch(e){}};
-if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));document.querySelectorAll(".rv").forEach(el=>io.observe(el))}else document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
-document.querySelectorAll(".proj,.hero aside").forEach(el=>{el.classList.add("spot");el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",e.clientX-r.left+"px");el.style.setProperty("--y",e.clientY-r.top+"px")}});
+{id:"puyo",name:"Puyo Silky Dessert Inventory Management & Tracking System",cat:"Final Project, Inventory Management, Web Application",cover:"Puyo Inventory",image:"",demo:"",repo:"",
+desc:["Sistem manajemen dan pelacakan inventaris berbasis web untuk Puyo Silky Dessert. Proyek ini mendukung operasional inventaris, pemantauan pergerakan stok, dan pengelolaan stok produk dessert dalam satu platform terpusat.","A web-based inventory management and tracking system developed for Puyo Silky Dessert. This project focuses on supporting inventory operations, monitoring stock movements, and improving the management of dessert product inventory through a centralized digital platform."],
+tech:[],features:[["Dukungan operasional inventaris","Inventory operations support"],["Pemantauan pergerakan stok","Stock movement monitoring"],["Pengelolaan inventaris terpusat","Centralized inventory management"]],
+background:["Proyek ini berkaitan dengan pengalaman operasional saya di gudang Puyo Silky Dessert.","This project relates to my warehouse operations experience at Puyo Silky Dessert."],
+goals:["Mendukung operasional inventaris, memantau pergerakan stok, dan memusatkan pengelolaannya.","Support inventory operations, monitor stock movement, and centralize management."],workflow:null,process:null,shots:[]},
+{id:"pos",name:"Cloud-Connected POS & Inventory Management",cat:"Cloud Computing, Point of Sale, Web Application",cover:"Cloud POS",image:"",demo:"",repo:"",
+desc:["Aplikasi web Point of Sale dan manajemen inventaris berbasis cloud yang menyatukan transaksi penjualan, operasional stok, dan data bisnis dalam satu sistem.","A cloud-connected Point of Sale and Inventory Management web application designed to integrate sales transactions, inventory operations, and business data into a centralized system."],
+tech:["Lovable","Vercel","Supabase","PostgreSQL"],features:[["Transaksi penjualan (POS)","Point of Sale and sales transactions"],["Manajemen inventaris","Inventory management"],["Endpoint prediksi Machine Learning","Machine Learning prediction endpoint"],["Pembuatan PDF Surat Jalan","PDF delivery document generation (Surat Jalan)"],["Pelacakan kedaluwarsa FIFO","FIFO expired inventory tracking"],["Progressive Web App (PWA)","Progressive Web App (PWA)"],["Arsitektur database cloud","Cloud database architecture"],["Kebijakan akses PostgreSQL","PostgreSQL access policies"]],shots:[]},
+{id:"bot",name:"Telegram Bot for Disdukcapil Services",cat:"Automation, Cloud Deployment, Telegram Bot",cover:"Telegram Bot",image:"",demo:"",repo:"",
+desc:["Bot Telegram interaktif untuk mempermudah akses informasi dan layanan administrasi kependudukan, dengan deployment cloud agar tersedia terus-menerus.","An interactive Telegram bot developed to facilitate access to population administration information and services. The application utilizes cloud deployment to support continuous availability."],
+tech:["Telegram BotFather","Railway","Node.js / Python"],features:[["Bot Telegram interaktif","Interactive Telegram bot"],["Akses informasi layanan administrasi","Access to administrative service information"],["Deployment berbasis cloud","Cloud-based deployment"],["Berjalan berkelanjutan lewat Railway","Continuous operation through Railway"]],shots:[]}];
+const JOBS=[
+["Staff Gudang (Part-time)","Warehouse Staff (Part-time)","Puyo Silky Dessert",["Maret – April 2026","March – April 2026"],[["Mengelola pencatatan inventaris, logistik harian, dan keluar-masuk barang dengan akurasi dan ketelitian tinggi.","Managed inventory records, daily logistics, and goods in and out with high accuracy and attention to detail."],["Berkoordinasi dengan tim operasional untuk efisiensi penyimpanan, penataan, dan manajemen stok gudang.","Coordinated with operations on efficient storage, arrangement, and stock management."]]],
+["Karyawan Produksi","Production Worker","PT Kurnia Jati",["Oktober 2022 – Februari 2024","October 2022 – February 2024"],[["Produksi di pabrik kayu impor: memotong, mengebor, mengamplas, dan finishing.","Imported-wood factory production: cutting, drilling, sanding, and finishing."],["Bekerja sama dengan tim produksi untuk mencapai target harian.","Worked with the production team to meet daily targets."]]],
+["Admin","Admin","LPK & Toko SerbaBatik",["Juni – Agustus 2022","June – August 2022"],[["Mengelola data administrasi calon peserta pelatihan dengan Microsoft Excel.","Managed prospective trainee records in Microsoft Excel."],["Mengelola operasional penjualan online shop Toko SerbaBatik.","Ran online shop sales operations for Toko SerbaBatik."]]],
+["Magang","Intern","Universitas Katolik Soegijapranata (UNIKA)",["4 bulan","4 months"],[["Menjaga laboratorium komputer dan mengarsipkan file penting.","Supervised the computer lab and archived important files."],["Instalasi software penunjang.","Installed supporting software."],["Membantu pemindaian barcode buku dengan perangkat mobile dan distribusi dokumen antarunit.","Helped scan book barcodes with mobile devices and distribute documents between units."]]],
+["Magang","Intern","Dinas Kependudukan dan Pencatatan Sipil (Dispendukcapil)",null,[["Mendukung pelayanan administrasi kependudukan.","Supported civil registration services."],["Membantu pengelolaan dokumen dan data warga secara teliti dan akurat.","Helped manage resident documents and data carefully and accurately."]]]];
+const EDU=[["S1 Teknik Informatika, Universitas Semarang (USM)",["2022 – Sekarang","2022 – Present"],["Fokus: Rekayasa Perangkat Lunak, Pemrograman Web, Basis Data","Focus: Software Engineering, Web Programming, Databases"]],["SMK Rekayasa Perangkat Lunak, SMKN 8 Semarang",["2018 – 2021","2018 – 2021"]],["SMP Negeri 11 Semarang",["2015 – 2018","2015 – 2018"]]];
+const SKILLS={"Web Development":"HTML,CSS,Frontend Coding,Web Design","Database & Backend":"PostgreSQL,Supabase,Database Management","Cloud & Deployment":"Cloud Computing,Vercel,Git,Lovable","Programming & Tools":"Python,PHP,Google Workspace,Microsoft Word,Microsoft Excel,Google Slides,Canva","Soft Skills":"Teamwork,Effective Communication,Customer Service,Public Service,Independent Working","Languages":"Indonesian: Native,English: Passive / Basic Communication"};
+/* ===== AKHIR KONTEN ===== */
+let L=0;try{L=+localStorage.getItem("lang")||0}catch(e){}
+const $=s=>document.querySelector(s),t=(a,b)=>L?b:a,v=x=>x?x[L]:t("[Lengkapi informasi ini]","[Add this information]");
+const sec=(id,h,body)=>`<section id="${id}"><div class="w"><h2>${h}</h2>${body}</div></section>`;
+const tags=a=>`<div class="tags">${(a.length?a:[t("Teknologi: lengkapi","Tech stack: to be added")]).map(x=>`<span>${x}</span>`).join("")}</div>`;
+const cards=a=>`<div class="g">${a.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")}</div>`;
+const ext=(url,label)=>url?`<a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a>`:`<button disabled title="${t("Belum tersedia","Not available yet")}">${label} (${t("belum tersedia","not yet")})</button>`;
+const cover=p=>`<div class="cover">${p.image?`<img src="${p.image}" alt="${p.name}" style="max-width:100%">`:p.cover}</div>`;
+function render(){
+document.documentElement.lang=t("id","en");$("#lang").textContent=t("EN","ID");
+$("#menu").innerHTML=[["about","Tentang","About"],["skills","Keahlian","Skills"],["projects","Proyek","Projects"],["experience","Pengalaman","Experience"],["education","Pendidikan","Education"],["contact","Kontak","Contact"]].map(m=>`<a href="#${m[0]}">${t(m[1],m[2])}</a>`).join("");
+$("#app").innerHTML=`<div class="w hero"><div><b>GILANG ABIE PRATHAMA</b><h1>Building Digital Solutions That Solve Real Problems.</h1><h3>Web Developer | Software Development | Cloud & Database Enthusiast</h3><p>${t("Antusias mengembangkan aplikasi web modern, mengelola data terstruktur, dan membangun solusi digital berbasis cloud untuk memperbaiki proses bisnis nyata.","Passionate about developing modern web applications, managing structured data, and building cloud-connected digital solutions that improve real-world business processes.")}</p><div class="row" style="margin-top:24px"><a class="btn pri" href="#projects">Explore My Work</a><button data-cv>Download My CV</button><a class="btn" href="#contact">Contact Me</a></div></div><div class="photo"><div>${CFG.photo?`<img src="${CFG.photo}" alt="Gilang Abie Prathama" onerror="this.replaceWith('GA')">`:"GA"}</div><pre aria-hidden="true">SELECT solution
+FROM problems
+WHERE impact = 'real';</pre></div></div>`
++sec("about","More Than Just Writing Code.",`<div class="two"><p>${t("Saya Gilang Abie Prathama, mahasiswa Teknik Informatika di Universitas Semarang dengan latar belakang Rekayasa Perangkat Lunak dari SMKN 8 Semarang.","I am Gilang Abie Prathama, an Informatics Engineering student at Universitas Semarang with an educational background in Software Engineering from SMKN 8 Semarang.")}<br><br>${t("Perjalanan saya memadukan pengetahuan teknis dengan pengalaman kerja praktis di bidang administrasi, operasional bisnis, manajemen gudang, dan pengembangan perangkat lunak.","My journey combines technical knowledge with practical working experience in administration, business operations, warehouse management, and software development.")}</p><p>${t("Saya tertarik membuat aplikasi web, mengelola database, dan menerapkan teknologi cloud untuk meningkatkan efisiensi operasional.","I have developed an interest in creating web-based applications, managing databases, and implementing cloud technologies to improve operational efficiency.")}<br><br>${t("Menurut saya, software yang baik bukan hanya berjalan secara teknis, tetapi juga menyelesaikan masalah nyata dan bermanfaat bagi penggunanya.","I believe that good software should not only work technically but also solve real problems and provide meaningful value to its users.")}</p></div><br>`+cards([["Practical Problem Solver",t("Berangkat dari kebutuhan di lapangan.","Starting from needs on the ground.")],["Technology Enthusiast",t("Tertarik pada web, database, dan cloud.","Curious about web, databases, and cloud.")],["Continuous Learner",t("Terus mempelajari teknologi baru.","Always learning new technology.")]]))
++sec("skills",t("Keahlian Teknis","Technical Skills"),`<div class="g">${Object.entries(SKILLS).map(([k,s])=>`<div class="card"><h3>${k}</h3>${tags(s.split(","))}</div>`).join("")}</div>`)
++sec("projects",t("Proyek Unggulan","Featured Projects"),PROJECTS.map((p,i)=>`<article class="card proj ${i?"":"main"}">${cover(p)}<div><small>${p.cat}</small><h3>${p.name}</h3><p>${v(p.desc)}</p>${tags(p.tech)}<ul>${p.features.slice(0,4).map(f=>`<li>${v(f)}</li>`).join("")}</ul><br><div class="row"><button class="pri" data-view="${i}">View Project</button><button data-case="${i}">View Case Study</button>${ext(p.demo,"Live Demo")}${ext(p.repo,"GitHub Repository")}</div></div></article>`).join(""))
++sec("experience",t("Pengalaman Kerja","Work Experience"),`<div class="tl">${JOBS.map(j=>`<article><h3>${j[L]}, ${j[2]}</h3>${j[3]?`<small>${v(j[3])}</small>`:""}<ul>${j[4].map(x=>`<li>${v(x)}</li>`).join("")}</ul></article>`).join("")}</div>`)
++sec("education",t("Pendidikan","Education"),`<div class="tl">${EDU.map(e=>`<article><h3>${e[0]}</h3><small>${v(e[1])}</small>${e[2]?`<p>${v(e[2])}</p>`:""}</article>`).join("")}</div>`)
++sec("approach","How I Approach Technology.",cards([["01. Understanding Problems",t("Memahami masalah nyata sebelum mengembangkan solusi digital.","Understanding real-world problems before developing a digital solution.")],["02. Building Solutions",t("Mengembangkan aplikasi web yang fungsional dan mudah digunakan.","Developing functional and user-friendly web applications.")],["03. Managing Data",t("Menata database terstruktur dan membangun pengelolaan data yang andal.","Organizing structured databases and building reliable data management systems.")],["04. Continuous Improvement",t("Terus belajar teknologi modern dan meningkatkan kemampuan.","Learning modern technologies and continuously improving development skills.")]]))
++sec("career",t("Minat Karier","Career Interest"),`<p>${t("Bidang yang ingin saya tekuni dan terbuka untuk saya jajaki:","Roles I am interested in and open to exploring:")}</p>${tags(["Junior Web Developer","Junior Software Developer","IT Support / IT Staff","Database Management","Cloud Application Support","Freelance Web Developer"])}`)
++sec("contact","Have an Opportunity or Project in Mind?",`<div class="two"><div><p>${t("Saya terbuka untuk peluang profesional, kolaborasi, dan proyek di mana teknologi bisa memberi dampak berarti.","I'm open to professional opportunities, collaborations, and projects where technology can create meaningful impact.")}</p><br><p>Email: <a href="mailto:${CFG.email}">${CFG.email}</a><br>WhatsApp: <a href="https://wa.me/${CFG.wa}" target="_blank" rel="noopener">0823-2231-8454</a><br>${t("Lokasi","Location")}: Semarang, Indonesia</p><br><div class="row">${ext(CFG.linkedin,"LinkedIn")}${ext(CFG.github,"GitHub")}</div></div><form id="form">${[["name",t("Nama lengkap","Full Name"),"text"],["email","Email","email"],["subject",t("Subjek","Subject"),"text"]].map(f=>`<label>${f[1]}<input name="${f[0]}" type="${f[2]}" required></label>`).join("")}<label>${t("Pesan","Message")}<textarea name="message" rows="5" required minlength="10"></textarea></label><button class="pri">${CFG.formEndpoint?t("Kirim pesan","Send message"):t("Buka di aplikasi email","Open in email app")}</button><small id="status" role="status">${CFG.formEndpoint?"":t("Pesan baru terkirim setelah Anda menekan Kirim di aplikasi email.","Your message is sent only after you press Send in your email app.")}</small></form></div>`)
++`<footer><div class="w"><b>Gilang Abie Prathama</b><p>Building digital solutions, creating meaningful impact.</p><div class="row" style="margin:14px 0"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="mailto:${CFG.email}">Email</a><a href="https://wa.me/${CFG.wa}">WhatsApp</a>${CFG.linkedin?`<a href="${CFG.linkedin}">LinkedIn</a>`:""}${CFG.github?`<a href="${CFG.github}">GitHub</a>`:""}</div><small>© ${new Date().getFullYear()} Gilang Abie Prathama</small></div></footer>`;
+}
+function open(i,full){const p=PROJECTS[i],h=(a,b)=>`<h4>${a}</h4>${b}`,list=`<ul>${p.features.map(f=>`<li>${v(f)}</li>`).join("")}</ul>`;
+$("#dlg").innerHTML=`<button data-close>${t("Tutup","Close")}</button><h3 style="margin-top:16px">${p.name}</h3>`+h("Project overview",`<p>${v(p.desc)}</p>`)+(full?h("Background & business problem",`<p>${v(p.background)}</p>`)+h("Project objectives",`<p>${v(p.goals)}</p>`):"")+h("System features",list)+(full?h(p.cats?t("Deskripsi lengkap","Full description"):"Inventory management workflow",`<p>${v(p.workflow)}</p>`):"")+h("Application screenshots",p.shots.length?p.shots.map(s=>`<img src="${s}" alt="Screenshot ${p.name}" style="width:100%">`).join(""):`<div class="shot">${t("Screenshot belum tersedia","Screenshots not available yet")}</div>`)+h("Technology stack",tags(p.tech))+(full?(p.cats?"":h("Development process",`<p>${v(p.process)}</p>`)):"");
+$("#dlg").showModal()}
+let timer;const toast=m=>{$("#toast").textContent=m;clearTimeout(timer);timer=setTimeout(()=>$("#toast").textContent="",4000)};
+async function cv(){try{const r=await fetch(CFG.cv,{method:"HEAD"});if(!r.ok||!(r.headers.get("content-type")||"").includes("pdf"))throw 0;const a=document.createElement("a");a.href=CFG.cv;a.download="CV-Gilang-Abie-Prathama.pdf";document.body.append(a);a.click();a.remove()}catch(e){toast(t("CV belum tersedia. Silakan minta lewat email.","CV not available yet. Please request it by email."))}}
+document.addEventListener("click",e=>{const el=e.target.closest("button,a");if(!el)return;const d=el.dataset,m=$("#menu");
+if(el.id==="burger")el.setAttribute("aria-expanded",m.classList.toggle("open"));else{m.classList.remove("open");$("#burger").setAttribute("aria-expanded",false)}
+if(el.id==="lang"){L=1-L;try{localStorage.setItem("lang",L)}catch(x){}render()}
+if("cv" in d)cv();if(d.view)open(+d.view,false);if(d.case)open(+d.case,true);if("close" in d)$("#dlg").close()});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),s=$("#status");
+if(Object.values(d).some(x=>!x.trim())){s.textContent=t("Semua kolom wajib diisi.","All fields are required.");return}
+if(!CFG.formEndpoint){location.href=`mailto:${CFG.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.message+"\n\n"+d.name+" ("+d.email+")")}`;return}
+s.textContent=t("Mengirim...","Sending...");try{const r=await fetch(CFG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;f.reset();s.textContent=t("Pesan terkirim.","Message sent.")}catch(x){s.textContent=t("Gagal mengirim. Coba lagi atau kirim lewat email.","Sending failed. Try again or email me.")}});
+render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="public.js"></script>
+<style>
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#3b8bff14 1px,transparent 1px),linear-gradient(90deg,#3b8bff14 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(#000,transparent 72%);mask-image:radial-gradient(#000,transparent 72%);animation:grid 8s linear infinite}
+.hero>div:first-child>*{animation:up .7s both}.hero h1{animation-delay:.1s!important}.hero h3{animation-delay:.2s!important}.hero p{animation-delay:.3s!important}.hero .row{animation-delay:.4s!important}
+.photo>div{animation:glow 4s ease-in-out infinite alternate}pre{animation:float 5s ease-in-out infinite}
+.card{transition:transform .3s,border-color .3s,box-shadow .3s,opacity .6s,translate .6s}
+.cover{overflow:hidden;transition:transform .4s}
+@media(hover:hover){.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 14px 34px #0007}.card:hover .cover{transform:scale(1.03)}}
+#menu a{position:relative}#menu a:after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--blue);scale:0 1;transition:scale .25s}#menu a:hover:after{scale:1 1}
+.rv{opacity:0;translate:0 26px}.tl article{transition:opacity .6s,translate .6s}.rv.in{opacity:1;translate:0}
+#menu.open{animation:up .25s both}dialog[open]{animation:up .3s both}
+@supports(animation-timeline:scroll()){body:after{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);z-index:30;transform-origin:left;animation:bar linear;animation-timeline:scroll()}}
+@keyframes up{from{opacity:0;translate:0 18px}}@keyframes grid{to{background-position:40px 40px}}@keyframes float{50%{translate:0 -10px}}@keyframes glow{to{box-shadow:0 0 100px #3b8bff66}}@keyframes bar{from{transform:scaleX(0)}}
+@media(max-width:560px){section{padding:52px 0}.hero .row>*{width:100%;text-align:center}.card{padding:18px}.photo{max-width:260px}button,.btn,select,input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.rv{opacity:1;translate:0}}
+</style>
+<script>
+(()=>{if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
+const scan=()=>document.querySelectorAll("#app .card,#app .tl article").forEach(el=>{el.classList.add("rv");io.observe(el)});
+new MutationObserver(scan).observe(document.querySelector("#app"),{childList:true});scan()})();
+</script>
+<script src="content.js"></script>
+<button id="top" hidden aria-label="Kembali ke atas">↑</button>
+<script>
+(()=>{const b=document.querySelector("#top");b.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll",()=>{b.hidden=scrollY<600;let id="";document.querySelectorAll("#app section").forEach(s=>{if(s.getBoundingClientRect().top<140)id=s.id});
+document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id))},{passive:true})})();
 </script>
 </body>
 </html>
