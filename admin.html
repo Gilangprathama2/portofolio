@@ -1,0 +1,18 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin Portfolio</title>
+<style>
+:root{color-scheme:dark;--p:#121b2b;--l:#243149}*{box-sizing:border-box}body{margin:0;background:#0a1220;color:#f5f8ff;font:15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}input,textarea,select,button{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:8px;padding:10px;min-height:44px}
+input:not([type=checkbox]),textarea{width:100%}button{cursor:pointer}.pri{background:#1767db}.bad{color:#ff8f8f}
+#login{max-width:340px;margin:15vh auto;padding:20px;display:grid;gap:12px}
+#app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}aside{border-right:1px solid var(--l);padding:18px;display:flex;flex-direction:column;gap:8px}main{padding:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.card{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px;margin-bottom:10px}
+.stats b{display:block;font-size:28px}dialog{width:min(720px,95vw);max-height:92vh;background:#0e1726;color:inherit;border:1px solid var(--l);border-radius:12px}dialog::backdrop{background:#000b}
+label{display:block;margin-bottom:10px}img{max-width:100%}#toast{position:fixed;bottom:12px;left:12px;background:#1767db;padding:10px 16px;border-radius:8px;z-index:9}#toast:empty{display:none}
+@media(max-width:700px){#app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--l)}}
+</style></head><body>
+<form id="login"><h1>Login Admin</h1><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="pri">Masuk</button><p id="msg" role="status"></p></form>
+<div id="app" hidden><aside><a href="#overview"><button>Overview</button></a><a href="#projects"><button>Projects</button></a><a href="/"><button>Lihat website</button></a><button id="out">Logout</button></aside>
+<main><section id="overview"><h2>Overview</h2><div class="stats" id="stats"></div><h3>Aktivitas terbaru</h3><div id="recent"></div></section>
+<section id="projects"><div class="row"><h2>Projects</h2><button class="pri" id="add">Tambah proyek</button></div><div class="row"><input id="q" type="search" placeholder="Cari judul" style="max-width:260px"><select id="fs"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Published</option></select><select id="fc"></select></div><br><div id="list">Memuat...</div></section></main></div>
+<dialog id="ed"><form id="f"></form></dialog><dialog id="pv"></dialog><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="admin.js"></script></body></html>
