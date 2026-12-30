@@ -2,6 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>
+(()=>{const E=[];addEventListener("error",e=>{if(e.message)E.push(e.message+" (baris "+e.lineno+")")});
+const check=()=>{const a=document.getElementById("app");if(a&&a.children.length)return;const d=document.createElement("pre");
+d.style.cssText="margin:100px 16px;padding:20px;border:2px solid #ff8f8f;border-radius:12px;white-space:pre-wrap;color:#fff;background:#3a1620";
+d.textContent="Website gagal tampil. Kirim screenshot kotak ini.\n\n"+(E.join("\n")||"Tidak ada pesan error: isi index.html kemungkinan terpotong.")+"\n\nPenanda akhir file: "+(document.getElementById("build-final")?"ada":"TIDAK ADA");document.body.append(d)};
+let done;const once=()=>{if(!done){done=1;check()}};addEventListener("load",once);setTimeout(once,8000)})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gilang Abie Prathama | Web Developer</title>
 <meta name="description" content="Portfolio Gilang Abie Prathama, mahasiswa Teknik Informatika di Semarang: web development, database, dan aplikasi berbasis cloud.">
