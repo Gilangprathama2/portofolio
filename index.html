@@ -78,7 +78,31 @@ input,textarea{border-radius:12px}.cover{border-radius:16px}dialog{border-radius
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<style>
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#3b8bff14 1px,transparent 1px),linear-gradient(90deg,#3b8bff14 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(#000,transparent 72%);mask-image:radial-gradient(#000,transparent 72%);animation:grid 8s linear infinite}
+.hero>div:first-child>*{animation:up .7s both}.hero h1{animation-delay:.1s!important}.hero h3{animation-delay:.2s!important}.hero p{animation-delay:.3s!important}.hero .row{animation-delay:.4s!important}
+.photo>div{animation:glow 4s ease-in-out infinite alternate}pre{animation:float 5s ease-in-out infinite}
+.card{transition:transform .3s,border-color .3s,box-shadow .3s,opacity .6s,translate .6s}
+.cover{overflow:hidden;transition:transform .4s}
+@media(hover:hover){.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 14px 34px #0007}.card:hover .cover{transform:scale(1.03)}}
+#menu a{position:relative}#menu a:after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--blue);scale:0 1;transition:scale .25s}#menu a:hover:after{scale:1 1}
+.rv{opacity:0;translate:0 26px}.tl article{transition:opacity .6s,translate .6s}.rv.in{opacity:1;translate:0}
+#menu.open{animation:up .25s both}dialog[open]{animation:up .3s both}
+@supports(animation-timeline:scroll()){body:after{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);z-index:30;transform-origin:left;animation:bar linear;animation-timeline:scroll()}}
+@keyframes up{from{opacity:0;translate:0 18px}}@keyframes grid{to{background-position:40px 40px}}@keyframes float{50%{translate:0 -10px}}@keyframes glow{to{box-shadow:0 0 100px #3b8bff66}}@keyframes bar{from{transform:scaleX(0)}}
+@media(max-width:560px){section{padding:52px 0}.hero .row>*{width:100%;text-align:center}.card{padding:18px}.photo{max-width:260px}button,.btn,select,input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.rv{opacity:1;translate:0}}
+</style>
+<button id="top" hidden aria-label="Kembali ke atas">↑</button>
+<div id="build-final" hidden></div>
+<div id="dock"><a href="#projects">Proyek</a><a href="#experience">Pengalaman</a><a href="#contact">Kontak</a></div>
 <script>
+(()=>{
+window.SUPA=window.SUPA||{url:"",key:""};
+
 /* ===== EDIT DI SINI ===== */
 const CFG={photo:"foto.jpg",cv:"cv.pdf",linkedin:"",github:"",formEndpoint:"",email:"abieprathama@gmail.com",wa:"6282322318454"};
 /* Teks dwibahasa ditulis [Indonesia, English] */
@@ -140,10 +164,9 @@ if(Object.values(d).some(x=>!x.trim())){s.textContent=t("Semua kolom wajib diisi
 if(!CFG.formEndpoint){location.href=`mailto:${CFG.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(d.message+"\n\n"+d.name+" ("+d.email+")")}`;return}
 s.textContent=t("Mengirim...","Sending...");try{const r=await fetch(CFG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;f.reset();s.textContent=t("Pesan terkirim.","Message sent.")}catch(x){s.textContent=t("Gagal mengirim. Coba lagi atau kirim lewat email.","Sending failed. Try again or email me.")}});
 render();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script>
+
+;
+
 // Menambah pencarian, filter, dan data proyek dari Supabase tanpa mengubah render lama
 (()=>{
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),url=u=>/^https?:\/\//i.test(u||"")?esc(u):"";
@@ -167,29 +190,15 @@ background:two(r.problem_statement),goals:two(r.objectives),workflow:two(r.full_
 tech:r.technologies.map(esc),features:r.features.map(f=>[esc(f),esc(f)]),shots:r.gallery.map(url).filter(Boolean)})));
 render()})})();
 
-</script>
-<style>
-.hero{position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#3b8bff14 1px,transparent 1px),linear-gradient(90deg,#3b8bff14 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(#000,transparent 72%);mask-image:radial-gradient(#000,transparent 72%);animation:grid 8s linear infinite}
-.hero>div:first-child>*{animation:up .7s both}.hero h1{animation-delay:.1s!important}.hero h3{animation-delay:.2s!important}.hero p{animation-delay:.3s!important}.hero .row{animation-delay:.4s!important}
-.photo>div{animation:glow 4s ease-in-out infinite alternate}pre{animation:float 5s ease-in-out infinite}
-.card{transition:transform .3s,border-color .3s,box-shadow .3s,opacity .6s,translate .6s}
-.cover{overflow:hidden;transition:transform .4s}
-@media(hover:hover){.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 14px 34px #0007}.card:hover .cover{transform:scale(1.03)}}
-#menu a{position:relative}#menu a:after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--blue);scale:0 1;transition:scale .25s}#menu a:hover:after{scale:1 1}
-.rv{opacity:0;translate:0 26px}.tl article{transition:opacity .6s,translate .6s}.rv.in{opacity:1;translate:0}
-#menu.open{animation:up .25s both}dialog[open]{animation:up .3s both}
-@supports(animation-timeline:scroll()){body:after{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);z-index:30;transform-origin:left;animation:bar linear;animation-timeline:scroll()}}
-@keyframes up{from{opacity:0;translate:0 18px}}@keyframes grid{to{background-position:40px 40px}}@keyframes float{50%{translate:0 -10px}}@keyframes glow{to{box-shadow:0 0 100px #3b8bff66}}@keyframes bar{from{transform:scaleX(0)}}
-@media(max-width:560px){section{padding:52px 0}.hero .row>*{width:100%;text-align:center}.card{padding:18px}.photo{max-width:260px}button,.btn,select,input{min-height:44px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.rv{opacity:1;translate:0}}
-</style>
-<script>
+
+;
+
 (()=>{if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
 const scan=()=>document.querySelectorAll("#app .card,#app .tl article").forEach(el=>{el.classList.add("rv");io.observe(el)});
 new MutationObserver(scan).observe(document.querySelector("#app"),{childList:true});scan()})();
-</script>
-<script>
+
+;
+
 (()=>{
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),url=u=>/^https?:\/\//i.test(u||"")?esc(u):"",lines=s=>String(s||"").split("\n").filter(Boolean);
 let c;const base=render,q=s=>document.querySelector(s),set=(s,x)=>{const e=q(s);if(e&&x)e.textContent=x};
@@ -213,14 +222,14 @@ const wa=(c.wa||"").replace(/\D/g,"").replace(/^0/,"62");
 Object.assign(CFG,{email:esc(c.email||CFG.email),wa:wa||CFG.wa,linkedin:url(c.linkedin),github:url(c.github),photo:url(c.photo)||CFG.photo,cv:c.cv?c.cv+"?download=CV-Gilang-Abie-Prathama.pdf":CFG.cv});
 render()})})();
 
-</script>
-<button id="top" hidden aria-label="Kembali ke atas">↑</button>
-<script>
+
+;
+
 (()=>{const b=document.querySelector("#top");b.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 addEventListener("scroll",()=>{b.hidden=scrollY<600;let id="";document.querySelectorAll("#app section").forEach(s=>{if(s.getBoundingClientRect().top<140)id=s.id});
 document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id))},{passive:true})})();
+
+})();
 </script>
-<div id="build-final" hidden></div>
-<div id="dock"><a href="#projects">Proyek</a><a href="#experience">Pengalaman</a><a href="#contact">Kontak</a></div>
 </body>
 </html>

@@ -23,6 +23,9 @@ main{width:100%;max-width:960px;padding:28px}.card{border-radius:16px;box-shadow
 <section id="projects"><div class="row"><h2>Projects</h2><button class="pri" id="add">Tambah proyek</button></div><div class="row"><input id="q" type="search" placeholder="Cari judul" style="max-width:260px"><select id="fs"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Published</option></select><select id="fc"></select></div><br><div id="list">Memuat...</div></section></main></div>
 <dialog id="ed"><form id="f"></form></dialog><dialog id="pv"></dialog><div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+(()=>{
+window.SUPA=window.SUPA||{url:"",key:""};
+
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const CATS=["Web Development","Cloud Computing","Inventory Management","Database Management","Automation","UI/UX Design"];
 let db,rows=[],cur=null,timer;
@@ -81,7 +84,9 @@ $("#login").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("#m
 const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));if(error)$("#msg").textContent="Login gagal: "+error.message;else enter()});
 if(SUPA.url&&window.supabase){db=supabase.createClient(SUPA.url,SUPA.key);enter()}else $("#msg").textContent="Supabase belum dikonfigurasi. Isi config.js.";
 
-</script><script>
+
+;
+
 (()=>{
 const TABS={profil:["Profil & Kontak","name:Nama","title:Professional title","headline:Headline","availability:Status ketersediaan","descId*:Deskripsi hero (ID)","descEn*:Deskripsi hero (EN)","aboutId*:About Me (ID)","aboutEn*:About Me (EN)","email:Email","wa:WhatsApp","location:Lokasi","linkedin:LinkedIn URL","github:GitHub URL"],
 media:["Foto & CV"],jobs:["Pengalaman","role:Posisi","roleEn:Posisi (EN)","place:Tempat","period:Periode","periodEn:Periode (EN)","points*:Tugas (satu per baris)","pointsEn*:Tugas EN (satu per baris)"],
@@ -121,7 +126,9 @@ const name=crypto.randomUUID()+"."+f.type.split("/")[1];ok(await db.storage.from
 ok(await db.from("site_content").update({data:o}).eq("id",1).select().single());data=o;const tab=document.querySelector("[data-tab].on").dataset.tab;build();show(tab);toast("Tersimpan. Muat ulang website untuk melihatnya.")}
 catch(x){toast("Gagal: "+x.message)}finally{b.disabled=false}}})();
 
-</script><script>
+
+;
+
 (()=>{const o=$("#overview");o.insertAdjacentHTML("afterbegin",'<div class="card"><b>Koneksi website</b><p id="cek">Belum dicek.</p><button id="cekb">Cek sekarang</button></div>');
 $("#cekb").onclick=async()=>{const out=[];try{
 const pub=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:false,storageKey:"cek"}});
@@ -129,4 +136,7 @@ const p=await pub.from("projects").select("id").eq("status","published");out.pus
 const c=await pub.from("site_content").select("data").eq("id",1).single();out.push(c.error?"✗ Konten belum terbaca (jalankan content.sql): "+c.error.message:"✓ Konten publik terbaca");
 const h=await (await fetch("/?cek="+Date.now(),{cache:"no-store"})).text();out.push(h.includes('id="build-final"')?"✓ index.html sudah versi terbaru":"✗ index.html di server masih versi lama, unggah ulang")}catch(e){out.push("✗ "+e.message)}
 $("#cek").innerHTML=out.map(esc).join("<br>")}})();
-</script></body></html>
+
+})();
+</script>
+</body></html>
