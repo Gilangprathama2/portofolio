@@ -9,10 +9,124 @@ input:not([type=checkbox]),textarea{width:100%}button{cursor:pointer}.pri{backgr
 .stats b{display:block;font-size:28px}dialog{width:min(720px,95vw);max-height:92vh;background:#0e1726;color:inherit;border:1px solid var(--l);border-radius:12px}dialog::backdrop{background:#000b}
 label{display:block;margin-bottom:10px}img{max-width:100%}#toast{position:fixed;bottom:12px;left:12px;background:#1767db;padding:10px 16px;border-radius:8px;z-index:9}#toast:empty{display:none}
 @media(max-width:700px){#app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--l)}}
-</style><link rel="stylesheet" href="admin-ui.css"></head><body>
+</style><style>
+body{background:radial-gradient(800px 500px at 80% 0,#1b4a9a33,transparent),#070c17}
+#app{grid-template-columns:230px minmax(0,1fr)}aside{background:#0c1424;position:sticky;top:0;height:100vh;overflow:auto}aside button{text-align:left;background:none;border-color:transparent}aside button.on{background:#1767db}aside a{color:#9cc4ff;padding:8px}
+main{width:100%;max-width:960px;padding:28px}.card{border-radius:16px;box-shadow:0 14px 30px #0004}input,textarea,select,button{border-radius:10px}
+.pre,.thumb{width:140px;height:100px;object-fit:cover;border-radius:10px;margin:8px 0}.thumb{width:80px;height:60px;margin:0}
+.save{position:sticky;bottom:0;background:#070c17e6;padding:12px 0}#login{background:#0e1729;border:1px solid #ffffff17;border-radius:20px;padding:28px}
+@media(max-width:700px){#app{grid-template-columns:1fr;align-content:start}aside{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}aside button{flex:none}main{padding:16px}}
+</style></head><body>
 <form id="login"><h1>Login Admin</h1><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="pri">Masuk</button><p id="msg" role="status"></p></form>
 <div id="app" hidden><aside><a href="#overview"><button>Overview</button></a><a href="#projects"><button>Projects</button></a><a href="/"><button>Lihat website</button></a><button id="out">Logout</button></aside>
 <main><section id="overview"><h2>Overview</h2><div class="stats" id="stats"></div><h3>Aktivitas terbaru</h3><div id="recent"></div></section>
 <section id="projects"><div class="row"><h2>Projects</h2><button class="pri" id="add">Tambah proyek</button></div><div class="row"><input id="q" type="search" placeholder="Cari judul" style="max-width:260px"><select id="fs"><option value="">Semua status</option><option value="draft">Draft</option><option value="published">Published</option></select><select id="fc"></select></div><br><div id="list">Memuat...</div></section></main></div>
 <dialog id="ed"><form id="f"></form></dialog><dialog id="pv"></dialog><div id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="admin.js"></script><script src="content-admin.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CATS=["Web Development","Cloud Computing","Inventory Management","Database Management","Automation","UI/UX Design"];
+let db,rows=[],cur=null,timer;
+const toast=m=>{$("#toast").textContent=m;clearTimeout(timer);timer=setTimeout(()=>$("#toast").textContent="",5000)};
+const ok=r=>{if(r.error)throw r.error;return r.data};
+async function enter(){const {data:{session}}=await db.auth.getSession();if(!session)return;
+const r=await db.rpc("is_admin");if(!r.data){await db.auth.signOut();$("#msg").textContent="Akun ini bukan admin.";return}
+$("#login").hidden=true;$("#app").hidden=false;load()}
+async function load(){try{rows=ok(await db.from("projects").select("*").order("display_order"));draw()}catch(e){$("#list").textContent="Gagal memuat: "+e.message}}
+function draw(){const n=f=>rows.filter(f).length;
+$("#stats").innerHTML=[["Total",rows.length],["Published",n(r=>r.status==="published")],["Draft",n(r=>r.status==="draft")],["Featured",n(r=>r.is_featured)]].map(s=>`<div class="card">${s[0]}<b>${s[1]}</b></div>`).join("");
+$("#recent").innerHTML=[...rows].sort((a,b)=>b.updated_at.localeCompare(a.updated_at)).slice(0,5).map(r=>`<p>${esc(r.title)}, diperbarui ${new Date(r.updated_at).toLocaleString("id-ID")}</p>`).join("")||"Belum ada aktivitas.";
+const q=$("#q").value.toLowerCase(),s=$("#fs").value,c=$("#fc").value;
+$("#list").innerHTML=rows.filter(r=>r.title.toLowerCase().includes(q)&&(!s||r.status===s)&&(!c||r.category.includes(c))).map(r=>`<div class="card row">${r.thumbnail_url?`<img class="thumb" src="${esc(r.thumbnail_url)}" alt="">`:""}<div style="flex:1;min-width:200px"><b>${esc(r.title)}</b><br><small>${r.status}${r.is_featured?", featured":""}, urutan ${r.display_order}</small></div><button data-view="${r.id}">Detail</button><button data-edit="${r.id}">Edit</button><button class="bad" data-del="${r.id}">Hapus</button></div>`).join("")||"Tidak ada proyek."}
+const field=(k,l,v,area,extra="")=>`<label>${l}${area?`<textarea name="${k}" rows="3">${esc(v)}</textarea>`:`<input name="${k}" value="${esc(v)}" ${extra}>`}</label>`;
+function edit(r){cur=r;r=r||{category:[],features:[],technologies:[],gallery:[],display_order:rows.length+1};
+$("#f").innerHTML=`<h2>${cur?"Edit":"Tambah"} proyek</h2>`+field("title","Judul",r.title,0,"required")+field("slug","Slug (otomatis jika kosong)",r.slug)
++`<fieldset><legend>Kategori</legend>${CATS.map(c=>`<label><input type="checkbox" name="category" value="${c}" ${r.category.includes(c)?"checked":""}> ${c}</label>`).join("")}</fieldset>`
++field("short_description","Deskripsi singkat (ID)",r.short_description,1)+field("short_description_en","Short description (EN)",r.short_description_en,1)+field("full_description","Deskripsi lengkap",r.full_description,1)+field("problem_statement","Problem statement",r.problem_statement,1)+field("objectives","Objectives",r.objectives,1)
++field("features","Fitur utama (satu per baris)",r.features.join("\n"),1)+field("technologies","Teknologi (satu per baris)",r.technologies.join("\n"),1)
++`<label>Thumbnail (JPG/PNG/WebP, maks 2 MB)<input type="file" name="thumb" accept="image/jpeg,image/png,image/webp"></label>${r.thumbnail_url?`<img src="${esc(r.thumbnail_url)}" alt="Thumbnail" width="160">`:""}
+<label>Tambah screenshot<input type="file" name="shots" multiple accept="image/jpeg,image/png,image/webp"></label>${r.gallery.map((g,i)=>`<label><img src="${esc(g)}" alt="Screenshot" width="100"> <input type="checkbox" name="drop" value="${i}"> Hapus</label>`).join("")}`
++field("live_demo_url","Live Demo URL",r.live_demo_url,0,'type="url"')+field("github_url","GitHub URL",r.github_url,0,'type="url"')+field("progress","Status proyek (mis. Selesai, Dikembangkan)",r.progress)+field("display_order","Urutan",r.display_order,0,'type="number"')
++`<label><input type="checkbox" name="is_featured" ${r.is_featured?"checked":""}> Featured</label><div class="row"><button type="button" data-preview>Preview</button><button value="draft">Simpan sebagai draft</button><button class="pri" value="published">${cur?.status==="published"?"Update":"Publish"}</button><button type="button" data-close>Batal</button></div>`;
+$("#ed").showModal()}
+function read(){const d=new FormData($("#f")),o={};
+["title","slug","short_description","short_description_en","full_description","problem_statement","objectives","progress"].forEach(k=>o[k]=d.get(k).trim());
+["features","technologies"].forEach(k=>o[k]=d.get(k).split("\n").map(x=>x.trim()).filter(Boolean));
+o.slug=(o.slug||o.title).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+o.category=d.getAll("category");o.live_demo_url=d.get("live_demo_url")||null;o.github_url=d.get("github_url")||null;
+o.display_order=+d.get("display_order")||0;o.is_featured=d.has("is_featured");return o}
+function view(p,imgs){$("#pv").innerHTML=`<button data-close>Tutup</button><h2>${esc(p.title)}</h2><p>${esc(p.category.join(", "))}</p>${imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("")}${["short_description","full_description","problem_statement","objectives"].map(k=>`<p>${esc(p[k])}</p>`).join("")}<p>Fitur: ${esc(p.features.join(", "))}</p><p>Teknologi: ${esc(p.technologies.join(", "))}</p>`;$("#pv").showModal()}
+const path=u=>(u||"").split("/object/public/projects/")[1];
+const clean=async urls=>{const p=urls.map(path).filter(Boolean);if(p.length)await db.storage.from("projects").remove(p)};
+async function upload(file){if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>2097152)throw Error(file.name+": harus JPG/PNG/WebP maksimal 2 MB");
+const name=crypto.randomUUID()+"."+file.type.split("/")[1];ok(await db.storage.from("projects").upload(name,file));return db.storage.from("projects").getPublicUrl(name).data.publicUrl}
+async function save(status){const btns=$("#f").querySelectorAll("button"),added=[];btns.forEach(b=>b.disabled=true);
+try{const f=$("#f"),o=read(),d=new FormData(f),drop=d.getAll("drop").map(Number),old=cur?.gallery||[];o.status=status;
+if(!o.title||!o.slug)throw Error("Judul wajib diisi");
+o.thumbnail_url=cur?.thumbnail_url||null;const t=f.thumb.files[0];if(t){o.thumbnail_url=await upload(t);added.push(o.thumbnail_url)}
+o.gallery=old.filter((_,i)=>!drop.includes(i));for(const s of f.shots.files){const u=await upload(s);added.push(u);o.gallery.push(u)}
+ok(cur?await db.from("projects").update(o).eq("id",cur.id).select().single():await db.from("projects").insert(o).select().single());
+await clean([...old.filter((_,i)=>drop.includes(i)),...(t?[cur?.thumbnail_url]:[])]);
+$("#ed").close();toast("Proyek tersimpan");load()}catch(e){await clean(added);toast("Gagal: "+e.message)}finally{btns.forEach(b=>b.disabled=false)}}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,find=id=>rows.find(r=>r.id===id);
+if(b.id==="add")edit();if(d.edit)edit(find(d.edit));if("close" in d)b.closest("dialog").close();
+if(d.view){const p=find(d.view);view(p,[p.thumbnail_url,...p.gallery].filter(Boolean))}
+if("preview" in d){const f=$("#f"),files=[...f.thumb.files,...f.shots.files].map(x=>URL.createObjectURL(x));view(read(),files.length?files:[cur?.thumbnail_url,...(cur?.gallery||[])].filter(Boolean))}
+if(d.del){const p=find(d.del);$("#pv").innerHTML=`<p>Hapus "${esc(p.title)}" secara permanen?</p><button data-close>Batal</button> <button class="bad" data-yes="${p.id}">Ya, hapus</button>`;$("#pv").showModal()}
+if(d.yes){const p=find(d.yes);$("#pv").close();try{ok(await db.from("projects").delete().eq("id",p.id).select().single());await clean([p.thumbnail_url,...p.gallery]);toast("Proyek dihapus");load()}catch(x){toast("Gagal: "+x.message)}}
+if(b.id==="out"){await db.auth.signOut();location.reload()}});
+$("#f").addEventListener("submit",e=>{e.preventDefault();save(e.submitter.value)});
+["q","fs","fc"].forEach(i=>$("#"+i).addEventListener("input",draw));
+$("#fc").innerHTML='<option value="">Semua kategori</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
+$("#login").addEventListener("submit",async e=>{e.preventDefault();if(!db){$("#msg").textContent="Supabase belum dikonfigurasi. Isi config.js.";return}
+const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));if(error)$("#msg").textContent="Login gagal: "+error.message;else enter()});
+if(SUPA.url&&window.supabase){db=supabase.createClient(SUPA.url,SUPA.key);enter()}else $("#msg").textContent="Supabase belum dikonfigurasi. Isi config.js.";
+
+</script><script>
+(()=>{
+const TABS={profil:["Profil & Kontak","name:Nama","title:Professional title","headline:Headline","availability:Status ketersediaan","descId*:Deskripsi hero (ID)","descEn*:Deskripsi hero (EN)","aboutId*:About Me (ID)","aboutEn*:About Me (EN)","email:Email","wa:WhatsApp","location:Lokasi","linkedin:LinkedIn URL","github:GitHub URL"],
+media:["Foto & CV"],jobs:["Pengalaman","role:Posisi","roleEn:Posisi (EN)","place:Tempat","period:Periode","periodEn:Periode (EN)","points*:Tugas (satu per baris)","pointsEn*:Tugas EN (satu per baris)"],
+edu:["Pendidikan","school:Sekolah / kampus","period:Periode","periodEn:Periode (EN)","focus:Fokus","focusEn:Fokus (EN)"],skills:["Keahlian","group:Kategori","items*:Skill (pisahkan dengan koma)"],
+values:["Nilai Utama","title:Judul","text:Keterangan"],approach:["Pendekatan","title:Judul","text:Keterangan"],careers:["Minat Karier","title:Bidang"]};
+const LIST=["jobs","edu","skills","values","approach","careers"];
+const DEF={values:["Practical Problem Solver","Technology Enthusiast","Continuous Learner"].map(title=>({title,text:""})),
+approach:[["Understanding Problems","Memahami masalah nyata sebelum mengembangkan solusi digital."],["Building Solutions","Mengembangkan aplikasi web yang fungsional dan mudah digunakan."],["Managing Data","Menata database terstruktur dan andal."],["Continuous Improvement","Terus belajar teknologi modern."]].map(([title,text])=>({title,text})),
+careers:["Junior Web Developer","Junior Software Developer","IT Support / IT Staff","Database Management","Cloud Application Support","Freelance Web Developer"].map(title=>({title}))};
+let data;
+const input=(spec,o)=>{const [k,l]=spec.split(":"),key=k.replace("*",""),v=esc(o[key]);return`<label>${l}${k.endsWith("*")?`<textarea data-k="${key}" rows="3">${v}</textarea>`:`<input data-k="${key}" value="${v}">`}</label>`};
+const item=(n,o)=>`<div class="card" data-item>${TABS[n].slice(1).map(s=>input(s,o)).join("")}<button type="button" data-up>Naikkan</button> <button type="button" class="bad" data-rm>Hapus</button></div>`;
+const media=()=>`<label>Foto profil (JPG/PNG/WebP, maks 2 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>${data.photo?`<img class="pre" src="${esc(data.photo)}" alt="Foto saat ini">`:"<p>Belum ada foto.</p>"}<label>CV (PDF, maks 5 MB)<input type="file" name="cv" accept="application/pdf"></label><p>${data.cv?`<a href="${esc(data.cv)}" target="_blank" rel="noopener">Lihat CV saat ini</a>`:"Belum ada CV."}</p>`;
+$("aside").innerHTML=`<b>Portfolio Admin</b><button data-tab="overview">Dashboard</button><button data-tab="projects">Proyek & Gambar</button>${Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}">${v[0]}</button>`).join("")}<a href="/" target="_blank">Lihat website ↗</a><button id="out">Logout</button>`;
+$("main").insertAdjacentHTML("beforeend",'<section id="konten" hidden><form id="cf"></form></section>');
+const form=$("#cf");
+function build(){form.innerHTML=Object.entries(TABS).map(([n,v])=>`<div data-pane="${n}"><h2>${v[0]}</h2>${n==="media"?media():LIST.includes(n)?`<div data-list="${n}">${data[n].map(o=>item(n,o)).join("")}</div><button type="button" data-new="${n}">+ Tambah</button>`:v.slice(1).map(s=>input(s,data)).join("")}</div>`).join("")+'<div class="save"><button class="pri">Simpan perubahan</button></div>'}
+async function show(tab){const content=tab in TABS;
+if(content&&!data){const r=await db.from("site_content").select("data").eq("id",1).single();if(r.error)return toast("Gagal memuat konten. Sudah menjalankan content.sql? "+r.error.message);data={...DEF,...r.data.data};build()}
+$("#overview").hidden=tab!=="overview";$("#projects").hidden=tab!=="projects";$("#konten").hidden=!content;
+form.querySelectorAll("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==tab);
+document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));scrollTo(0,0)}
+$("aside").onclick=e=>{const t=e.target.dataset.tab;if(t)show(t)};show("overview");
+form.onclick=e=>{const d=e.target.dataset,el=e.target.closest("[data-item]");
+if(d.new)form.querySelector(`[data-list="${d.new}"]`).insertAdjacentHTML("beforeend",item(d.new,{}));
+if("up" in d&&el.previousElementSibling)el.previousElementSibling.before(el);
+if("rm" in d&&confirm("Hapus item ini? Berlaku setelah disimpan."))el.remove()};
+const read=el=>Object.fromEntries([...el.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value.trim()]));
+document.addEventListener("change",e=>{const i=e.target;if(i.type!=="file")return;const l=i.closest("label");let box=l.querySelector(".prev");if(!box)l.append(box=Object.assign(document.createElement("div"),{className:"prev row"}));
+box.replaceChildren(...[...i.files].filter(f=>f.type.startsWith("image/")).map(f=>Object.assign(new Image(),{src:URL.createObjectURL(f),className:"pre",alt:f.name})))});
+form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector(".pri");b.disabled=true;
+try{const o={...data,...read(form.querySelector('[data-pane="profil"]'))};
+LIST.forEach(n=>o[n]=[...form.querySelectorAll(`[data-list="${n}"]>[data-item]`)].map(read));
+for(const [k,types,max] of [["photo",/^image\/(jpeg|png|webp)$/,2],["cv",/^application\/pdf$/,5]]){const f=form.elements[k].files[0];if(!f)continue;
+if(!types.test(f.type)||f.size>max*1048576)throw Error(`File ${k} tidak sesuai format atau ukuran`);
+const name=crypto.randomUUID()+"."+f.type.split("/")[1];ok(await db.storage.from("files").upload(name,f));o[k]=db.storage.from("files").getPublicUrl(name).data.publicUrl}
+ok(await db.from("site_content").update({data:o}).eq("id",1).select().single());data=o;const tab=document.querySelector("[data-tab].on").dataset.tab;build();show(tab);toast("Tersimpan. Muat ulang website untuk melihatnya.")}
+catch(x){toast("Gagal: "+x.message)}finally{b.disabled=false}}})();
+
+</script><script>
+(()=>{const o=$("#overview");o.insertAdjacentHTML("afterbegin",'<div class="card"><b>Koneksi website</b><p id="cek">Belum dicek.</p><button id="cekb">Cek sekarang</button></div>');
+$("#cekb").onclick=async()=>{const out=[];try{
+const pub=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:false,storageKey:"cek"}});
+const p=await pub.from("projects").select("id").eq("status","published");out.push(p.error?"✗ Proyek tidak terbaca publik: "+p.error.message:`✓ Pengunjung melihat ${p.data.length} proyek published`);
+const c=await pub.from("site_content").select("data").eq("id",1).single();out.push(c.error?"✗ Konten belum terbaca (jalankan content.sql): "+c.error.message:"✓ Konten publik terbaca");
+const h=await (await fetch("/?cek="+Date.now(),{cache:"no-store"})).text();out.push(h.includes('id="build-final"')?"✓ index.html sudah versi terbaru":"✗ index.html di server masih versi lama, unggah ulang")}catch(e){out.push("✗ "+e.message)}
+$("#cek").innerHTML=out.map(esc).join("<br>")}})();
+</script></body></html>
